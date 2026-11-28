@@ -1,0 +1,4 @@
+# isin,issuer,ai,node   (one row per manually added bond; verify ISIN in DES <GO>)
+# CoreWeave 9.25% 2030 / 9.0% 2031 / Apr-2026 notes 2031-2032 -> issuer CRWV, ai 1, node CRWV
+# Beignet Investor LLC (Hyperion) 144A -> issuer BEIGNET, ai 1, node META
+isin,issuer,ai,node

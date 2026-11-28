@@ -1,0 +1,11 @@
+{
+ "linked_mean": 0.33842434687044803,
+ "unlinked_mean": 0.3242744052800909,
+ "gap": 0.014149941590357151,
+ "qap_p_gap": 0.9216,
+ "n_linked": 7,
+ "n_unlinked": 29,
+ "spearman_within_linked": -0.4285714285714285,
+ "same_class_mean": 0.38117432298763076,
+ "cross_class_mean": 0.29995151272350845
+}

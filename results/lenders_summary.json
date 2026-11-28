@@ -1,0 +1,247 @@
+{
+ "crwv_loans_n": 7,
+ "crwv_loans_bn": 13.405999999999999,
+ "crwv_loans_px_post_range": [
+  96.0,
+  102.0
+ ],
+ "crwv_loans_wavg_change": -1.3571988661793233,
+ "crwv_worst_loan": {
+  "description": "Coreweave Compute Acquisition Loan USD TL DD 08/21/2030",
+  "amt_bn": 2.215,
+  "px_pre": 101.25,
+  "px_post": 96.0
+ },
+ "orcl_tl": {
+  "description": "Oracle Loan USD TL A 08/16/2027",
+  "amt_bn": 4.92625,
+  "px_pre": 99.938,
+  "px_post": 99.75
+ },
+ "amzn_tl": {
+  "description": "Amazon.com Loan USD TL CAPEX-DD 09/28/2029",
+  "amt_bn": 17.5,
+  "px_pre": 97.438,
+  "px_post": 97.5
+ },
+ "options": {
+  "ORCL": {
+   "iv_jun": 71.1,
+   "iv_peak": 54.48,
+   "iv_nov5": 66.15,
+   "skew_peak": -0.69,
+   "skew_nov5": 4.28,
+   "iv_pct_at_peak": 0.91
+  },
+  "CRWV": {
+   "iv_jun": 92.05,
+   "iv_peak": 71.83,
+   "iv_nov5": 107.1,
+   "skew_peak": -0.39,
+   "skew_nov5": 4.21,
+   "iv_pct_at_peak": 0.0
+  },
+  "NBIS": {
+   "iv_jun": 112.91,
+   "iv_peak": 78.63,
+   "iv_nov5": 110.1,
+   "skew_peak": -0.2,
+   "skew_nov5": 4.77,
+   "iv_pct_at_peak": 0.7
+  },
+  "NVDA": {
+   "iv_jun": 42.68,
+   "iv_peak": 33.31,
+   "iv_nov5": 49.93,
+   "skew_peak": 3.46,
+   "skew_nov5": 5.95,
+   "iv_pct_at_peak": 0.01
+  },
+  "AMD": {
+   "iv_jun": 73.61,
+   "iv_peak": 49.49,
+   "iv_nov5": 65.09,
+   "skew_peak": -0.09,
+   "skew_nov5": 4.15,
+   "iv_pct_at_peak": 0.45
+  },
+  "MSFT": {
+   "iv_jun": 34.21,
+   "iv_peak": 28.09,
+   "iv_nov5": 32.73,
+   "skew_peak": 1.93,
+   "skew_nov5": 7.03,
+   "iv_pct_at_peak": 0.65
+  },
+  "AMZN": {
+   "iv_jun": 35.33,
+   "iv_peak": 33.62,
+   "iv_nov5": 37.74,
+   "skew_peak": 0.37,
+   "skew_nov5": 4.93,
+   "iv_pct_at_peak": 0.57
+  },
+  "GOOGL": {
+   "iv_jun": 35.07,
+   "iv_peak": 32.37,
+   "iv_nov5": 36.2,
+   "skew_peak": 0.33,
+   "skew_nov5": 4.4,
+   "iv_pct_at_peak": 0.7
+  },
+  "META": {
+   "iv_jun": 40.0,
+   "iv_peak": 37.12,
+   "iv_nov5": 43.8,
+   "skew_peak": 0.08,
+   "skew_nov5": 4.62,
+   "iv_pct_at_peak": 0.57
+  }
+ },
+ "cds_slope_5y_minus_1y": {
+  "AMD": {
+   "pre": 57.672000000000004,
+   "post": 84.47399999999999,
+   "min": 49.48199999999999,
+   "min_date": "2026-09-21"
+  },
+  "AMZN": {
+   "pre": 34.89,
+   "post": 49.843999999999994,
+   "min": 34.89,
+   "min_date": "2026-09-07"
+  },
+  "META": {
+   "pre": 32.458,
+   "post": 40.123000000000005,
+   "min": 30.256,
+   "min_date": "2026-09-21"
+  },
+  "GOOGL": {
+   "pre": 6.361000000000001,
+   "post": -1.7920000000000016,
+   "min": -29.045,
+   "min_date": "2026-10-26"
+  },
+  "MSFT": {
+   "pre": NaN,
+   "post": 30.947999999999997,
+   "min": 30.947999999999997,
+   "min_date": "2026-11-13"
+  },
+  "DELL": {
+   "pre": 155.761,
+   "post": 169.875,
+   "min": 123.10699999999999,
+   "min_date": "2026-09-21"
+  },
+  "IBM": {
+   "pre": 44.733,
+   "post": 49.724,
+   "min": 42.937,
+   "min_date": "2026-09-03"
+  },
+  "CSCO": {
+   "pre": 18.661,
+   "post": 18.661,
+   "min": 18.661,
+   "min_date": "2026-09-01"
+  },
+  "INTU": {
+   "pre": 63.68000000000001,
+   "post": 69.97,
+   "min": 60.87499999999999,
+   "min_date": "2026-09-17"
+  }
+ },
+ "wall": {
+  "CRWV": {
+   "asof": "2026-09-30",
+   "total_debt_prev_bn": 51.61,
+   "total_debt_bn": 66.22,
+   "due_2_5y_bn": 25.43,
+   "ocf_ttm_bn": 7.2,
+   "wall_x_ocf": 3.53
+  },
+  "NBIS": {
+   "asof": "2026-09-30",
+   "total_debt_prev_bn": 10.06,
+   "total_debt_bn": 15.96,
+   "due_2_5y_bn": NaN,
+   "ocf_ttm_bn": 5.07,
+   "wall_x_ocf": NaN
+  },
+  "ORCL": {
+   "asof": "2026-08-31",
+   "total_debt_prev_bn": 167.43,
+   "total_debt_bn": 169.14,
+   "due_2_5y_bn": 32.65,
+   "ocf_ttm_bn": 46.94,
+   "wall_x_ocf": 0.7
+  },
+  "NVDA": {
+   "asof": "2026-07-26",
+   "total_debt_prev_bn": 12.81,
+   "total_debt_bn": 38.86,
+   "due_2_5y_bn": 9.75,
+   "ocf_ttm_bn": 134.36,
+   "wall_x_ocf": 0.07
+  },
+  "AMD": {
+   "asof": "2026-09-26",
+   "total_debt_prev_bn": 4.28,
+   "total_debt_bn": 8.92,
+   "due_2_5y_bn": 4.12,
+   "ocf_ttm_bn": 9.12,
+   "wall_x_ocf": 0.45
+  },
+  "MSFT": {
+   "asof": "2026-09-30",
+   "total_debt_prev_bn": 128.81,
+   "total_debt_bn": 128.17,
+   "due_2_5y_bn": 2.49,
+   "ocf_ttm_bn": 195.88,
+   "wall_x_ocf": 0.01
+  },
+  "AMZN": {
+   "asof": "2026-09-30",
+   "total_debt_prev_bn": 242.0,
+   "total_debt_bn": 294.74,
+   "due_2_5y_bn": 87.81,
+   "ocf_ttm_bn": 168.3,
+   "wall_x_ocf": 0.52
+  },
+  "GOOGL": {
+   "asof": "2026-09-30",
+   "total_debt_prev_bn": 118.65,
+   "total_debt_bn": 146.66,
+   "due_2_5y_bn": 10.94,
+   "ocf_ttm_bn": 179.55,
+   "wall_x_ocf": 0.06
+  },
+  "META": {
+   "asof": "2026-09-30",
+   "total_debt_prev_bn": 112.32,
+   "total_debt_bn": 112.1,
+   "due_2_5y_bn": NaN,
+   "ocf_ttm_bn": 133.09,
+   "wall_x_ocf": NaN
+  },
+  "SOFTBANK": {
+   "asof": "2026-09-30",
+   "total_debt_prev_bn": 27790.73,
+   "total_debt_bn": 33719.28,
+   "due_2_5y_bn": NaN,
+   "ocf_ttm_bn": -836.23,
+   "wall_x_ocf": NaN
+  },
+  "DELL": {
+   "asof": "2026-07-31",
+   "total_debt_prev_bn": 31.91,
+   "total_debt_bn": 35.27,
+   "due_2_5y_bn": 13.86,
+   "ocf_ttm_bn": 12.15,
+   "wall_x_ocf": 1.14
+  }
+ }
+}

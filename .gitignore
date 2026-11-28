@@ -1,0 +1,7 @@
+rft_fire/
+__pycache__/
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
