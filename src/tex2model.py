@@ -297,7 +297,7 @@ def main():
              "jel": "G01; G32; D85; G12; C63", "blocks": blocks, "footnotes": ctx.footnotes, "references": refs,
              "header": "VANGUARD SCIENTIFIC INSTRUMENTS IN MANAGEMENT, vol. 23, no. 2, 2026, ISSN 1314-0582",
              "author_info": ["Boyan Davidov — PhD candidate in Data Science, Sofia University “St. Kliment Ohridski”, Sofia, Bulgaria.",
-                             "Contact: davidovboyan@gmail.com. Code and data: https://github.com/davidovg.",
+                             "Contact: davidovboyan@gmail.com. Code and data: https://github.com/davidovg/ai-capital-percolation (Python scripts, inputs and derived results for every table and figure).",
                              "The first draft of this paper was presented at the VSIM’26 conference in Ravda in September 2026, before any turbulence in the markets; the diagnostics of Section 7.1 are reproduced as presented. Market data: Bloomberg and Refinitiv/LSEG. All errors are the author’s own."]}
     json.dump(model, open(OUT, "w"), ensure_ascii=False, indent=1)
     kinds = [b["t"] for b in blocks]
