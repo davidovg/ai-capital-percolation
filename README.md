@@ -44,7 +44,7 @@ network position (triple-difference event study), and reports a market-based fir
    python src/make_paper_figs_2x2.py  # the 2×2 paper figures
    ```
 4. Paper: `cd paper && pdflatex paper_vsim && bibtex paper_vsim && pdflatex paper_vsim && pdflatex paper_vsim`.
-   The journal-format Word file is produced by `src/tex2model.py` followed by `node src/build_docx_vsim.js`.
+   The journal-format Word file is produced by `src/tex2model.py`, `node src/build_docx_vsim.js` and `python src/fix_math_nor.py paper_vsim.docx` (equations are native Word equation objects).
 
 Dependencies: numpy, pandas, scipy, matplotlib, networkx (Python); docx (Node) for the Word build; blpapi / lseg-data for the downloads.
 

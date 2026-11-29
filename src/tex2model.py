@@ -151,9 +151,10 @@ def inline(s, ctx, italic=False, bold=False):
         ch = s[i]
         if ch == "$":
             mm = re.compile(r"(?<!\\)\$").search(s, i + 1); j = mm.start(); flush()
-            for r in math_runs(math_to_text(s[i+1:j])):
-                r["i"] = r["i"] and r["font"] == "Helvetica" and not re.fullmatch(r"[\d.%+−\-\s/]+", r["text"] or "x")
-                runs.append(r)
+            mt = math_to_text(s[i+1:j])
+            if re.search(r"[A-Za-zα-ωΑ-Ω]", mt): runs.append({"math": mt})   # expressions with variables: Word equation objects (OMML)
+            else:                                                            # bare numbers, signs, arrows: ordinary text
+                for r in math_runs(mt.replace("-", "−")): r["i"] = False; runs.append(r)
             i = j + 1; continue
         if ch == "\\":
             m = re.match(r"\\([a-zA-Z]+)\*?", s[i:])
@@ -189,7 +190,7 @@ def inline(s, ctx, italic=False, bold=False):
             continue
         buf += ch; i += 1
     flush()
-    return [r for r in runs if r.get("fn") or r.get("text")]
+    return [r for r in runs if r.get("fn") or r.get("text") or r.get("math")]
 
 # --------------------------------------------------------------------------- #
 # block parsing
@@ -229,7 +230,7 @@ def parse_figure(env, ctx, num):
 EQ_TEXT = {  # display equations, hand-set in Unicode (template allows text or MathType)
     "eq:circ": "circ(i) = Σ\x01j ∈ C\x02 F\x01ji\x02 / R\x01i\x02",
     "eq:dry":  "dry(i) = min{ 1, max{ 0, (B\x01i\x02 − OCF\x01i\x02) / B\x01i\x02 } }",
-    "eq:ddd":  "Δs\x01it\x02 = α\x01i\x02 + λ\x01t\x02 + β\x011\x02 AI\x01i\x02 × Post\x01t\x02 + β\x012\x02 AI\x01i\x02 × Post\x01t\x02 × Circ\x01i\x02 + ε\x01it\x02",
+    "eq:ddd":  "Δs\x01i,t\x02 = α\x01i\x02 + λ\x01t\x02 + β\x011\x02 AI\x01i\x02 × Post\x01t\x02 + β\x012\x02 AI\x01i\x02 × Post\x01t\x02 × Circ\x01i\x02 + ε\x01i,t\x02",
 }
 
 def main():
@@ -290,7 +291,7 @@ def main():
             e = main.index("\\end{equation}", j); eqn += 1; env = main[j:e]
             lab = re.search(r"\\label\{([^}]*)\}", env); key = lab.group(1) if lab else ("eq:dry" if "capex" in env else None)
             txt = EQ_TEXT.get(key) or math_to_text(re.sub(r"\\label\{[^}]*\}", "", env))
-            blocks.append({"t": "eq", "num": f"({eqn})", "runs": math_runs(txt)}); j = e + len("\\end{equation}")
+            blocks.append({"t": "eq", "num": f"({eqn})", "key": key, "math": txt, "runs": math_runs(txt)}); j = e + len("\\end{equation}")
         i = j
     # references: only cited keys, alphabetical
     cited = sorted({k for k in bib if re.search(r"\\cite[tp]\{[^}]*\b" + k + r"\b", body)}, key=lambda k: (bib[k]["surn"][0][0].lower(), bib[k]["year"]))

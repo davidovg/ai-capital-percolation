@@ -1,7 +1,7 @@
 // build_docx_vsim.js — VSIM journal format (Helvetica, A4, 2 cm margins, 12 pt / 1.2 lines)
 const fs = require("fs");
 const sizeOf = (p) => { const b = fs.readFileSync(p); return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) }; };
-const { SymbolRun,
+const { SymbolRun, Math: DMath, MathRun, MathFraction, MathSubScript, MathSuperScript, MathSubSuperScript, MathSum,
   Document, Packer, Paragraph, TextRun, Tab, TabStopType, TabStopPosition, AlignmentType, Header,
   Table, TableRow, TableCell, WidthType, BorderStyle, ImageRun, FootnoteReferenceRun, LineRuleType,
 } = require("docx");
@@ -18,10 +18,60 @@ const SINGLE = { before: 0, after: 0, line: 240, lineRule: LineRuleType.AUTO };
 const TEXT_W = CM(17);                         // A4 minus 2 cm margins
 
 // ---------- runs ----------
+
+// ---- Word equation objects (OMML) from the converter's marker strings ----
+const S0 = "\u0001", S1 = "\u0002", P0 = "\u0003", P1 = "\u0004";
+function mathChildren(str) {
+  const slash = str.indexOf("/");   // a top-level slash after "=" becomes a proper fraction
+  const lhsEq = slash > 0 ? str.lastIndexOf("=", slash) : -1;
+  if (slash > 0 && !str.slice(lhsEq + 1).includes("(")) {
+    const head = lhsEq >= 0 ? str.slice(0, lhsEq + 1) : "";
+    const num = str.slice(head.length, slash).trim(), den = str.slice(slash + 1).trim();
+    return [...(head ? mathChildren(head) : []), new MathFraction({ numerator: mathChildren(num), denominator: mathChildren(den) })];
+  }
+  const out = []; let cur = "";
+  const flush = () => {
+    if (!cur) return;
+    for (const piece of cur.split(/([A-Za-z]{2,})/)) { if (!piece) continue; out.push(NORMAL.has(piece) ? nr(piece) : mr(piece)); }
+    cur = "";
+  };
+  const atom = () => {  // detach the trailing symbol that carries the script
+    const mm = cur.match(/([A-Za-z]+|[^\s]+?)$/); if (!mm) return "";
+    const base = mm[1]; cur = cur.slice(0, cur.length - base.length); return base;
+  };
+  let i = 0;
+  while (i < str.length) {
+    const ch = str[i];
+    if (ch === S0 || ch === P0) {
+      const end = ch === S0 ? S1 : P1; const j = str.indexOf(end, i + 1); const script = str.slice(i + 1, j);
+      const base = atom(); flush(); const baseRun = NORMAL.has(base) ? nr(base) : mr(base);
+      let k = j + 1;
+      if (ch === S0 && str[k] === P0) {  // subscript immediately followed by superscript
+        const j2 = str.indexOf(P1, k + 1); const sup = str.slice(k + 1, j2); k = j2 + 1;
+        out.push(new MathSubSuperScript({ children: [baseRun], subScript: mathChildren(script), superScript: mathChildren(sup) }));
+      } else if (ch === S0) out.push(new MathSubScript({ children: [baseRun], subScript: mathChildren(script) }));
+      else out.push(new MathSuperScript({ children: [baseRun], superScript: mathChildren(script) }));
+      i = k; continue;
+    }
+    cur += ch; i++;
+  }
+  flush(); return out;
+}
+const mr = t => new MathRun(t), nr = t => new MathRun("NOR:" + t), sub = (b, s) => new MathSubScript({ children: [mr(b)], subScript: [mr(s)] });
+const NORMAL = new Set(["AI", "Post", "Circ", "OCF", "vul", "min", "max", "dry", "circ", "capex", "fixed", "charges"]);
+const nsub = (b, s) => new MathSubScript({ children: [nr(b)], subScript: [mr(s)] });
+const DISPLAY = {
+  "eq:circ": () => [new MathFraction({ numerator: [new MathSum({ children: [sub("F", "ji")], subScript: [mr("j ∈ "), sub("C", "i")] })], denominator: [sub("R", "i")] })],
+  "eq:dry":  () => [nr("dry"), mr("(i) = "), nr("min"), mr("{1, "), nr("max"), mr("{0, "), new MathFraction({ numerator: [sub("B", "i"), mr(" − "), nsub("OCF", "i")], denominator: [sub("B", "i")] }), mr("}}")],
+  "eq:ddd":  () => [mr("Δ"), sub("s", "i,t"), mr(" = "), sub("α", "i"), mr(" + "), sub("λ", "t"), mr(" + "), sub("β", "1"), mr(" "), nsub("AI", "i"), mr(" × "), nsub("Post", "t"),
+                    mr(" + "), sub("β", "2"), mr(" "), nsub("AI", "i"), mr(" × "), nsub("Post", "t"), mr(" × "), nsub("Circ", "i"), mr(" + "), sub("ε", "i,t")],
+};
+
 function runs(list, base = {}) {
   const out = [];
   for (const r of list) {
     if (r.fn) { out.push(new FootnoteReferenceRun(r.fn)); continue; }
+    if (r.math !== undefined) { out.push(new DMath({ children: mathChildren(r.math) })); continue; }
     const props = { italics: !!(r.i ^ (base.italics || false)), bold: !!(r.b || base.bold), size: base.size || PT(12), subScript: !!r.sub, superScript: !!r.sup };
     if (r.font === "Symbol") {   // Greek letters and operators: real Symbol-font characters (w:sym), which Word and LibreOffice both render
       for (const ch of r.text) {
@@ -81,7 +131,7 @@ for (const b of M.blocks) {
     const wEq = TEXT_W - CM(1.5), wNum = CM(1.5);
     body.push(new Table({
       rows: [new TableRow({ children: [
-        new TableCell({ children: [new Paragraph({ children: runs(b.runs), alignment: AlignmentType.CENTER, spacing: BODY })], width: { size: wEq, type: WidthType.DXA }, borders: nb }),
+        new TableCell({ children: [new Paragraph({ children: [...(b.key === "eq:circ" ? [new TextRun({ text: "circ(i) = ", font: HELV, size: PT(12), italics: true })] : []), new DMath({ children: DISPLAY[b.key] ? DISPLAY[b.key]() : mathChildren(b.math) })], alignment: AlignmentType.CENTER, spacing: BODY })], width: { size: wEq, type: WidthType.DXA }, borders: nb }),
         new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: b.num, font: HELV, size: PT(12) })], alignment: AlignmentType.RIGHT, spacing: BODY })], width: { size: wNum, type: WidthType.DXA }, borders: nb }),
       ] })],
       width: { size: TEXT_W, type: WidthType.DXA }, columnWidths: [wEq, wNum],

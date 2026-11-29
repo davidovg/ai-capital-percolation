@@ -163,10 +163,10 @@ Table~\ref{tab:sens} reports how the three results move when the haircut and equ
 
 If circular financing is a contagion channel, the spreads of highly circular issuers should react more strongly to adverse demand news than the spreads of otherwise comparable issuers. If the cascade analysis of the previous section is right, network position as such should carry no premium, and credit risk should concentrate at the nodes with thin equity. We test the two readings with the design of \citet{todorov2020quantify}, replacing the CSPP eligibility rule with the pre-determined circularity ratio of Eq.~(\ref{eq:circ}):
 \begin{equation}
-\Delta s_{it} \;=\; \alpha_i + \lambda_t
+\Delta s_{i,t} \;=\; \alpha_i + \lambda_t
   + \beta_1\,\mathrm{AI}_i \times \mathrm{Post}_t
   + \beta_2\,\mathrm{AI}_i \times \mathrm{Post}_t \times \mathrm{Circ}_i
-  + \varepsilon_{it}.
+  + \varepsilon_{i,t}.
 \label{eq:ddd}
 \end{equation}
 The coefficient $\beta_1$ absorbs sector-wide repricing. The coefficient of interest, $\beta_2$, is identified within the AI cohort from the contrast between circular members (Nvidia 0.64, CoreWeave 0.67) and members with zero circularity (AMD, Meta), a within-sector control group that the CSPP setting did not have. Standard errors are double-clustered by issuer and day \citep{cameron2011robust}. Because the treated cohort contains only five to seven issuers, we treat the cluster $t$-statistics as descriptive and base inference on a network-specific permutation test, in which the circularity ratios are reassigned at random among the AI issuers and Eq.~(\ref{eq:ddd}) is re-estimated 400 times.
