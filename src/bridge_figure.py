@@ -39,7 +39,7 @@ x0 = np.where(P.linked, 1.0, 0.0) + rng.uniform(-0.12, 0.12, len(P))
 col = np.where(P.same_class == 1, GREY, STEEL)
 ax[0].scatter(x0, P.rho, c=col, s=42, alpha=.85, zorder=3)
 for g, xx in [(False, 0.0), (True, 1.0)]:
-    m = P[P.linked == g].rho.mean(); ax[0].hlines(m, xx - 0.25, xx + 0.25, color=EMBER, lw=2.2, zorder=4); ax[0].text(xx + 0.27, m, f"mean {m:.2f}", va="center", fontsize=9, color=EMBER)
+    m = P[P.linked == g].rho.mean(); ax[0].hlines(m, xx - 0.25, xx + 0.25, color=EMBER, lw=2.2, zorder=4); ax[0].text(xx + 0.27, m, f"mean {m:.3f}", va="center", fontsize=9, color=EMBER)
 lab = {("CRWV", "NEBIUS"), ("ORCL", "CRWV"), ("ORCL", "NEBIUS"), ("NVDA", "CRWV"), ("NVDA", "ORCL"), ("NVDA", "AMZN"), ("GOOGL", "AMZN")}
 for k, r in P.iterrows():
     if (r.i, r.j) in lab or (r.j, r.i) in lab:
@@ -47,7 +47,7 @@ for k, r in P.iterrows():
 ax[0].set_xticks([0, 1]); ax[0].set_xticklabels([f"no disclosed flow\n({S['n_unlinked']} pairs)", f"deal-linked\n({S['n_linked']} pairs, all with Nvidia)"])
 ax[0].set_xlim(-0.6, 1.9); ax[0].set_ylabel("return correlation, last 252 days")
 ax[0].scatter([], [], c=GREY, s=42, label="same industry class"); ax[0].scatter([], [], c=STEEL, s=42, label="different class"); ax[0].legend(fontsize=8, loc="upper right")
-ax[0].set_title(f"Linked vs unlinked pairs: gap {obs:+.2f}, QAP p = {pval:.2f}")
+ax[0].set_title(f"Linked vs unlinked pairs: gap {obs:+.3f}, QAP p = {pval:.2f}")
 ax[1].plot(T.index, T["linked"], c=EMBER, lw=1.6, label="deal-linked pairs")
 ax[1].plot(T.index, T["unlinked"], c=STEEL, lw=1.6, label="unlinked pairs")
 ax[1].fill_between(T.index, T["unlinked"], T["linked"], color=EMBER, alpha=.08)

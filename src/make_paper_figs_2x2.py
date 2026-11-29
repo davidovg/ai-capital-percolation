@@ -32,7 +32,7 @@ ax[0, 0].set_title("(a) The node: Oracle credit, 3 bp → 193 bp in two years");
 for tic, c, lw in [("ORCL", EMBER, 1.9), ("NVDA", STEEL, 1.1), ("MSFT", GREY, 1.1), ("CRWV", PURP, 1.7)]:
     s = M0[tic].dropna(); s = s["2025-04":] if tic == "CRWV" else s
     ax[0, 1].plot(s.index, s.clip(upper=12), c=c, lw=lw, label=tic)
-ax[0, 1].axhline(2, c="grey", lw=.6, ls=":"); ax[0, 1].text(pd.Timestamp("2019-01-01"), 2.2, "DD ≈ 2", fontsize=8, color="grey")
+ax[0, 1].axhline(2, c="grey", lw=.6, ls=":"); ax[0, 1].text(pd.Timestamp("2019-01-01"), 2.2, "DD = 2", fontsize=8, color="grey")
 ax[0, 1].annotate("ORCL: 2.8 (2024) → 1.0", (pd.Timestamp("2025-06-01"), 1.0), xytext=(-150, 60), textcoords="offset points", fontsize=9.5, color=EMBER, fontweight="bold", arrowprops=dict(arrowstyle="-", color=EMBER, lw=.7))
 ax[0, 1].set_ylim(0, 12); ax[0, 1].set_title("(b) The fuel: equity-implied distance to default"); ax[0, 1].legend(fontsize=8.5, ncol=2)
 k = fw["kappa"].dropna()
@@ -82,7 +82,7 @@ ax[1, 0].set_yticks([20, 30, 50, 100, 200, 400, 600]); ax[1, 0].set_ylabel("bp (
 ax[1, 0].set_title("(c) Credit repriced at the dry nodes; the hub barely moved"); ax[1, 0].legend(fontsize=8, loc="lower right"); months(ax[1, 0])
 for tic, col, lw in [("ORCL", STEEL, 1.8), ("CRWV", PURP, 1.8), ("NBIS", ORANGE, 1.2), ("NVDA", EMBER, 1.4), ("MSFT", GREY, 1.1)]:
     s = M[tic].dropna().loc["2026-06":]; ax[1, 1].plot(s.index, s.clip(lower=-1, upper=9), c=col, lw=lw, label=tic)
-ax[1, 1].axhline(0, c="k", lw=.6); ax[1, 1].axhline(2, c="grey", lw=.6, ls=":"); ax[1, 1].text(pd.Timestamp("2026-06-02"), 2.15, "DD ≈ 2", fontsize=8, color="grey")
+ax[1, 1].axhline(0, c="k", lw=.6); ax[1, 1].axhline(2, c="grey", lw=.6, ls=":"); ax[1, 1].text(pd.Timestamp("2026-06-02"), 2.15, "DD = 2", fontsize=8, color="grey")
 ax[1, 1].axvline(pd.Timestamp(PRE), ls=":", c="k", lw=1); ax[1, 1].set_ylabel("distance to default")
 ax[1, 1].set_title("(d) Merton distance to default through the fire"); ax[1, 1].legend(fontsize=8.5, ncol=3, loc="upper right"); months(ax[1, 1])
 tidy(ax); fig.tight_layout(); fig.savefig("slides_fig/fig_fire_before_after_2x2.png", dpi=170); plt.close(fig)
@@ -117,7 +117,7 @@ ax[1, 0].set_title("(c) The price of crash protection: near zero at the peak, 4�
 wl = WL.dropna(subset=["wall_x_ocf"]).sort_values("wall_x_ocf")
 ax[1, 1].barh(wl.index, wl.wall_x_ocf, color=[PURP if n in ("CRWV", "NBIS") else (STEEL if n == "ORCL" else (EMBER if n == "NVDA" else GREY)) for n in wl.index], alpha=.9)
 for n, v in wl.wall_x_ocf.items(): ax[1, 1].text(v + 0.08, n, f"{v:.1f}×  (${wl.loc[n, 'due_2_5y_bn']:.0f}bn)", va="center", fontsize=9)
-ax[1, 1].set_xlabel("borrowings due in years 2–5 as a multiple of trailing operating cash flow"); ax[1, 1].set_xlim(0, wl.wall_x_ocf.max() * 1.4)
+ax[1, 1].set_xlabel("debt due in years 2–5 as a multiple of trailing OCF"); ax[1, 1].set_xlim(0, wl.wall_x_ocf.max() * 1.4)
 ax[1, 1].set_title("(d) The wall, from the filed debt schedules")
 tidy(ax); fig.tight_layout(); fig.savefig("slides_fig/fig_lenders_wall_2x2.png", dpi=170); plt.close(fig)
 print("2x2 figures written")
