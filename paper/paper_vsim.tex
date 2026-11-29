@@ -63,6 +63,7 @@ DebtRank propagates a continuous distress vector $h\in[0,1]^{n}$ through $W$, wi
 For each node we define dryness as the uncovered share of the annual bill $B_i$, the sum of capital expenditure and fixed charges,
 \begin{equation}
 \mathrm{dry}(i) \;=\; \min\{1,\;\max\{0,\;(B_i - \mathrm{OCF}_i)/B_i\}\},
+\label{eq:dry}
 \end{equation}
 computed from audited cash-flow statements (for the private laboratories, from reported operating losses), and vulnerability as network exposure over equity, $\mathrm{vul}(i)=\sum_j X_{ij}/E_i$. The first variable measures whether a fire can start at node $i$; the second measures how much of node $i$ lies in the path of fires that start elsewhere.
 

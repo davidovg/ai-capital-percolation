@@ -31,7 +31,11 @@ function runs(list, base = {}) {
       }
       continue;
     }
-    out.push(new TextRun({ text: r.text, font: HELV, ...props }));
+    // the journal's Helvetica.ttf carries Cyrillic outlines in the accented-Latin slots (á -> б), so accented letters go in Arial
+    for (const piece of r.text.split(/([\u00C0-\u024F]+)/)) {
+      if (!piece) continue;
+      out.push(new TextRun({ text: piece, font: /[\u00C0-\u024F]/.test(piece) ? "Arial" : HELV, ...props }));
+    }
   }
   return out;
 }
@@ -118,7 +122,7 @@ for (const b of M.blocks) {
 // ---------- references ----------
 body.push(new Paragraph({ children: [new TextRun({ text: "References", font: HELV, size: PT(12), bold: true })], spacing: { before: 180, after: 0, line: 288 }, keepNext: true }));
 M.references.forEach((r, i) => {
-  body.push(new Paragraph({ children: [new TextRun({ text: `${i + 1}. ${r}`, font: HELV, size: PT(12) })], alignment: AlignmentType.LEFT, spacing: BODY }));
+  body.push(new Paragraph({ children: runs([{ text: `${i + 1}. ${r}` }]), alignment: AlignmentType.LEFT, spacing: BODY }));
 });
 // ---------- author info ----------
 if (!BLIND) {
