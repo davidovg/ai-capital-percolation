@@ -106,16 +106,18 @@ def math_runs(text):
     sub = sup = False
     def push():
         nonlocal cur
-        if cur: runs.append({"text": cur, "font": key[0], "i": True, "sub": key[1], "sup": key[2]})
+        if cur: runs.append({"text": cur, "font": key[0], "i": key[3], "sub": key[1], "sup": key[2]})
         cur = ""
     for ch in text:
         if ch in (S0, S1, P0, P1):
             push(); sub = (ch == S0); sup = (ch == P0); key = None; continue
-        k = ("Symbol" if ch in GREEK_CHARS else "Helvetica", sub, sup)
+        k = ("Symbol" if ch in GREEK_CHARS else "Helvetica", sub, sup, bool(re.match(r"[A-Za-z]", ch)))   # letters italic, the rest upright
         if key is None or k == key: cur += ch; key = k
         else: push(); cur, key = ch, k
     push()
+    for r in runs: r["i"] = key_italic(r)
     return runs
+def key_italic(r): return r["font"] == "Helvetica" and bool(re.search(r"[A-Za-z]", r["text"]))
 
 # --------------------------------------------------------------------------- #
 # inline LaTeX -> runs
@@ -151,10 +153,11 @@ def inline(s, ctx, italic=False, bold=False):
         ch = s[i]
         if ch == "$":
             mm = re.compile(r"(?<!\\)\$").search(s, i + 1); j = mm.start(); flush()
-            mt = math_to_text(s[i+1:j])
-            if re.search(r"[A-Za-zα-ωΑ-Ω]", mt): runs.append({"math": mt})   # expressions with variables: Word equation objects (OMML)
-            else:                                                            # bare numbers, signs, arrows: ordinary text
-                for r in math_runs(mt.replace("-", "−")): r["i"] = False; runs.append(r)
+            # inline mathematics as ordinary text runs (Helvetica, letters italic, digits upright, Greek in Symbol);
+            # only the numbered display equations are Word equation objects
+            for r in math_runs(math_to_text(s[i+1:j]).replace("-", "−")):
+                r["i"] = bool(re.search(r"[A-Za-z]", r["text"])) and r["font"] == "Helvetica"
+                runs.append(r)
             i = j + 1; continue
         if ch == "\\":
             m = re.match(r"\\([a-zA-Z]+)\*?", s[i:])
