@@ -23,7 +23,7 @@ DOI = {
 }
 def detex(s):
     s = s.replace("{\\i}", "ı").replace("\\'e", "é").replace("\\'a", "á").replace("\\H{o}", "ő").replace("\\'{e}", "é")
-    s = s.replace("\\&", "&").replace("--", "–").replace("{", "").replace("}", "").replace("\\", "")
+    s = s.replace("\\&", "&").replace("--", "-").replace("{", "").replace("}", "").replace("\\", "")
     return s.strip()
 
 def parse_bib(path):
@@ -64,7 +64,7 @@ def harvard(key, e):
     if k == "article":
         ref = f"{names}, {y}. {t}. {f.get('journal','')}"
         if f.get("volume"): ref += f", {f['volume']}" + (f"({f['number']})" if f.get("number") else "")
-        if f.get("pages"): pg = f['pages'].replace('--', '–').replace('-', '–'); ref += (", pp. " if "–" in pg else ", p. ") + pg
+        if f.get("pages"): pg = f['pages'].replace('--', '-'); ref += (", pp. " if "-" in pg else ", p. ") + pg
         ref += "."
     elif k == "book":
         ref = f"{names}, {y}. {t}."
@@ -94,7 +94,7 @@ def math_to_text(m):
     m = re.sub(r"_\{([^}]*)\}|_(\w)", lambda mm: S0 + (mm.group(1) if mm.group(1) is not None else mm.group(2)) + S1, m)
     m = m.replace("^{*}", "*")   # s*, m*: a plain asterisk reads better than a superscript one
     m = re.sub(r"\^\{([^}]*)\}|\^(\w)", lambda mm: P0 + (mm.group(1) if mm.group(1) is not None else mm.group(2)) + P1, m)
-    m = m.replace("---", "—").replace("--", "–").replace("{", "").replace("}", "")
+    m = m.replace("---", "-").replace("--", "-").replace("{", "").replace("}", "")
     m = re.sub(r"(?<=\d)-(?=\d)", "−", m); m = re.sub(r"^-(?=[\d$])", "−", m); m = re.sub(r"(?<=[\s(])-(?=[\d$])", "−", m)
     return m.strip()
 
@@ -137,7 +137,7 @@ class Ctx:
 
 def text_clean(t):
     t = t.replace("\\%", "%").replace("\\$", "$").replace("\\&", "&").replace("\\_", "_").replace("\\#", "#")
-    t = t.replace("---", "—").replace("--", "–").replace("``", "“").replace("''", "”").replace("`", "‘").replace("'", "’")
+    t = t.replace("---", "-").replace("--", "-").replace("``", "“").replace("''", "”").replace("`", "‘").replace("'", "’")
     t = t.replace("~", "\u00a0").replace("\\,", "\u202f").replace("\\ ", " ").replace("\\noindent", "")
     t = re.sub(r"\s*\n\s*", " ", t)
     return t
@@ -300,7 +300,7 @@ def main():
              "abstract": inline(abstract, ctx), "keywords": [k.strip() for k in text_clean(kw).rstrip(".").split(",")][:5],
              "jel": "G01; G32; D85; G12; C63", "blocks": blocks, "footnotes": ctx.footnotes, "references": refs,
              "header": "VANGUARD SCIENTIFIC INSTRUMENTS IN MANAGEMENT, vol. 23, no. 2, 2026, ISSN 1314-0582",
-             "author_info": ["Boyan Davidov — PhD candidate in Data Science, Sofia University “St. Kliment Ohridski”, Sofia, Bulgaria.",
+             "author_info": ["Boyan Davidov, PhD candidate in Data Science, Sofia University “St. Kliment Ohridski”, Sofia, Bulgaria.",
                              "Contact: B.Davidov@feb.uni-sofia.bg. ORCID iD: 0009-0002-9013-272X. Code and data: https://github.com/davidovg/ai-capital-percolation (Python scripts, inputs and derived results for every table and figure).",
                              "The first draft of this paper was presented at the VSIM’26 conference in Ravda in September 2026, before any turbulence in the markets; the diagnostics of Section 7.1 are reproduced as presented. Market data: Bloomberg and Refinitiv/LSEG. All errors are the author’s own."]}
     json.dump(model, open(OUT, "w"), ensure_ascii=False, indent=1)
