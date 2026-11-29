@@ -145,7 +145,7 @@ for (const b of M.blocks) {
     tabN++;
     body.push(new Paragraph({ children: [new TextRun({ text: `Tab. ${tabN}. `, font: HELV, size: PT(10), bold: true }), ...runs(b.caption, { size: PT(10) })], spacing: { before: 120, after: 60, line: 240 }, keepNext: true }));
     const ncol = Math.max(...b.rows.map(r => r.reduce((a, c) => a + c.span, 0)));
-    const first = Math.round(TEXT_W * 0.26), rest = Math.floor((TEXT_W - first) / (ncol - 1));
+    const first = Math.round(TEXT_W * (ncol <= 5 ? 0.38 : 0.26)), rest = Math.floor((TEXT_W - first) / (ncol - 1));
     const widths = [first, ...Array(ncol - 1).fill(rest)];
     const border = { style: BorderStyle.SINGLE, size: 4, color: "000000" }, none = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
     const tableRows = b.rows.map((cells, ri) => {

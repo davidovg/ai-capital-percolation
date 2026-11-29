@@ -43,7 +43,14 @@ Contagion on financial networks has a well-established toolkit. \citet{battiston
 
 \subsection{Graph and matrices}
 
-The nodes are the fourteen principal participants: two chip vendors, five hyperscalers, two neoclouds, three model laboratories and two aggregated capital providers (SoftBank and a private-credit/SPV aggregate). Each disclosed arrangement defines a directed edge of one of four kinds, with an annualised flow $f$ (multi-year totals divided by their term): commitments, which run from purchaser to provider; equity, from investor to investee; debt, from lender to borrower; and guarantees, from guarantor to obligor. From the edge list we build two matrices. The money-flow matrix $F$ records who pays whom, and the circularity and centrality measures are computed on it. The exposure matrix $X$ records who loses if a counterparty fails. The receiver of a commitment is exposed to its payer, an equity holder is exposed at par, a secured lender is exposed net of an assumed recovery of 40\%, and a guarantor is exposed to an assumed 30\% expected draw on the capped amount. Scaling each row of $X$ by the holder's equity capital and capping the result at one gives the DebtRank impact matrix $W$.
+The nodes are the fourteen principal participants: two chip vendors, five hyperscalers, two neoclouds, three model laboratories and two aggregated capital providers (SoftBank and a private-credit/SPV aggregate); Figure~\ref{fig:network} shows the graph. Each disclosed arrangement defines a directed edge of one of four kinds, with an annualised flow $f$ (multi-year totals divided by their term): commitments, which run from purchaser to provider; equity, from investor to investee; debt, from lender to borrower; and guarantees, from guarantor to obligor. From the edge list we build two matrices. The money-flow matrix $F$ records who pays whom, and the circularity and centrality measures are computed on it. The exposure matrix $X$ records who loses if a counterparty fails. The receiver of a commitment is exposed to its payer, an equity holder is exposed at par, a secured lender is exposed net of an assumed recovery of 40\%, and a guarantor is exposed to an assumed 30\% expected draw on the capped amount. Scaling each row of $X$ by the holder's equity capital and capping the result at one gives the DebtRank impact matrix $W$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{slides_fig/network.png}
+\caption{The deal graph. Fourteen nodes and 35 edges; node size proportional to firm value, colours by class (red chip vendors, blue hyperscalers, purple neoclouds, orange model laboratories, grey capital providers); edge width proportional to annualised flow, arrows from payer to receiver. CRWV is CoreWeave, NBIS is Nebius and PRIVCRED the private-credit/SPV aggregate.}
+\label{fig:network}
+\end{figure}
 
 \subsection{Revenue circularity}
 
@@ -129,30 +136,24 @@ The guarantee matters in the third scenario, the outright default of OpenAI. Wit
 \centering
 \caption{Sensitivity of the cascade results to the equity and haircut assumptions.}
 \label{tab:sens}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccc}
+\small
+\begin{tabular}{lcccc}
 \toprule
- & \multicolumn{2}{c}{Demand shock} & \multicolumn{2}{c}{Refinancing shock} & \multicolumn{2}{c}{OpenAI default} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
- & $s^{*}$ & failed, $s=1$ & failed, $m=3$ & hub reached, $m$ & hub loss, $m=1$ & hub fails, $m$ \\
+ & Demand & Failed value & Hub reached & Hub fails after \\
+ & threshold $s^{*}$ & at $m=3$ & at $m$ & OpenAI default, $m$ \\
 \midrule
-Baseline (2026 balance sheets) & 0.68 & 2.5\% & 2.7\% & 7.25 & \$85.5bn & 5.25 \\
-Recovery 20\% or 60\% & 0.68 & 2.5\% & 2.7\% & 7.25 & \$85.5bn & 5.25 \\
-Guarantee draw 10\% & 0.68 & 2.5\% & 2.7\% & 7.25 & \$64.5bn & 6.00 \\
-Guarantee draw 50\% & 0.68 & 2.5\% & 2.7\% & 7.25 & \$106.5bn & 4.50 \\
-Guarantee draw 100\% & 0.68 & 2.5\% & 2.7\% & 7.25 & \$159.0bn & 3.00 \\
-Nvidia equity \$150bn & 0.68 & 2.5\% & 2.7\% & 4.75 & \$85.5bn & 2.75 \\
-Nvidia equity \$95bn (FY2025) & 0.68 & 2.5\% & 29\% & 3.00 & \$85.5bn & 1.25 \\
-Oracle equity \$67bn (Aug. 2026) & none & 0\% & 2.7\% & 7.25 & \$61.5bn & 5.25 \\
-Oracle equity \$21bn (FY2025) & 0.34 & 2.5\% & 2.7\% & 7.25 & \$85.5bn & 5.25 \\
-All nodes at FY2025 equity & 0.34 & 2.5\% & 29\% & 3.00 & \$85.5bn & 1.25 \\
-FY2025 equity and draw 100\% & 0.34 & 2.5\% & 29\% & 3.00 & \$171.0bn & 1.00 \\
-Recovery 20\%, draw 100\%, Nvidia \$150bn & 0.68 & 2.5\% & 2.7\% & 4.75 & \$171.0bn & 1.00 \\
+Baseline (2026 balance sheets) & 0.68 & 2.7\% & 7.25 & 5.25 \\
+Guarantee draw 10\% & 0.68 & 2.7\% & 7.25 & 6.00 \\
+Guarantee draw 50\% & 0.68 & 2.7\% & 7.25 & 4.50 \\
+Guarantee draw 100\% & 0.68 & 2.7\% & 7.25 & 3.00 \\
+Nvidia equity \$150bn & 0.68 & 2.7\% & 4.75 & 2.75 \\
+Nvidia equity \$95bn (FY2025) & 0.68 & 29\% & 3.00 & 1.25 \\
+Oracle equity \$67bn (Aug. 2026) & none & 2.7\% & 7.25 & 5.25 \\
+Oracle equity \$21bn (FY2025) & 0.34 & 2.7\% & 7.25 & 5.25 \\
+All nodes at FY2025 equity (September draft) & 0.34 & 29\% & 3.00 & 1.25 \\
 \bottomrule
-\multicolumn{7}{p{0.95\textwidth}}{\footnotesize \emph{Notes:} baseline assumptions are a 40\% recovery on secured debt, a 30\% draw on the guarantee and total equity from the latest quarterly balance sheets filed before 7 September 2026 (Nvidia \$229bn, Oracle \$43bn). $s^{*}$ is the smallest demand shock at which any node fails under annual amortisation ($m=1$); ``failed, $s=1$'' and ``failed, $m=3$'' give the share of network value in failed nodes, the latter for a demand shock of $s=0.5$; ``hub reached, $m$'' is the smallest crystallisation multiplier at which Nvidia fails and failed value reaches 29\%; ``hub loss'' is Nvidia's cumulative loss after an OpenAI default with one year of obligations outstanding, to be compared with its book equity; ``hub fails, $m$'' is the smallest multiplier at which Nvidia fails in that scenario, where failed value is 32\%. The row ``all nodes at FY2025 equity'' reproduces the September draft.}
-\end{tabular}}
+\multicolumn{5}{p{0.92\textwidth}}{\footnotesize \emph{Notes:} baseline assumptions are a 40\% recovery on secured debt, a 30\% draw on the guarantee and total equity from the latest quarterly balance sheets filed before 7 September 2026 (Nvidia \$229bn, Oracle \$43bn). The demand threshold is the smallest fall in end demand at which any node fails under annual amortisation; the failed value is the share of network value in failed nodes when three years of commitments fall due at once and demand falls by half; ``hub reached'' is the number of years of commitments that must fall due together for Nvidia to fail (failed value then 29\%); the last column is the same number after an outright default of OpenAI (failed value then 32\%). Changing the recovery rate on secured debt between 20\% and 60\% leaves every entry unchanged, and the failed value under a complete loss of demand ($s=1$, $m=1$) is 2.5\% in every row except the two with Oracle at \$67bn, where it is zero.}
+\end{tabular}
 \end{table}
 
 Two further checks concern the nature of the jump and the estimated edges. The discontinuity in the crystallisation surface is a property of the failure rule, under which a node stops paying once its cumulative losses exceed its equity, and not a prediction of a phase transition in the physical sense; the continuous DebtRank, which we report alongside it, never jumps. What the discrete cascade adds is therefore the location of the boundary and the identity of the node that crosses it, and the size of the jump (29\%) is Nvidia's weight in network value. The second check addresses the 19 edges that are estimates rather than disclosures, which are mainly the hyperscalers' chip-purchase run-rates and the unrated SPV lending. Scaling all of them together by factors between 0.5 and 1.5, and drawing 200 graphs in which each estimated edge is multiplied by an independent uniform factor on the same interval, leaves the qualitative results unchanged: Nvidia has the highest eigenvector centrality in 198 of 200 draws and OpenAI the highest DebtRank in all 200 (0.19-0.21); Oracle's and CoreWeave's vulnerability stay at 1.44-1.52 and 1.28; Nvidia's vulnerability ranges from 0.69 to 0.86 and never reaches one; the demand threshold ranges from 0.66 to 0.70; and the failed value at $s=1$ and at $m=3$ is unchanged at 2.5\% and 2.7\%. What the estimates do move is the distance of the hub from the refinancing boundary, which lies between 5.3 and 9.5 years across the draws (median 6.75) and falls to 4.75 years only when every estimated chip run-rate is raised by half. The ranking of nodes and the location of the fragility are not artefacts of the estimated edges, whereas the exact year at which the hub would be reached is, and we report it as a range.
