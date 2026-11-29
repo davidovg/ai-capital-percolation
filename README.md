@@ -57,4 +57,4 @@ Dependencies: numpy, pandas, scipy, matplotlib, networkx (Python); docx (Node) f
   derived from them inherits that flag.
 * Oracle's quoted CDS did not resolve on the terminal; Bloomberg's DRSK model spread stands in where a continuous series is needed.
 
-Contact: Boyan Davidov, davidovboyan@gmail.com.
+Contact: Boyan Davidov, B.Davidov@feb.uni-sofia.bg.

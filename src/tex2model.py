@@ -92,6 +92,7 @@ def math_to_text(m):
     for k, v in SYM.items(): m = re.sub(r"\\" + k + r"(?![a-zA-Z])", v, m)
     # subscripts / superscripts -> markers (rendered as real Word sub/superscript)
     m = re.sub(r"_\{([^}]*)\}|_(\w)", lambda mm: S0 + (mm.group(1) if mm.group(1) is not None else mm.group(2)) + S1, m)
+    m = m.replace("^{*}", "*")   # s*, m*: a plain asterisk reads better than a superscript one
     m = re.sub(r"\^\{([^}]*)\}|\^(\w)", lambda mm: P0 + (mm.group(1) if mm.group(1) is not None else mm.group(2)) + P1, m)
     m = m.replace("---", "—").replace("--", "–").replace("{", "").replace("}", "")
     m = re.sub(r"(?<=\d)-(?=\d)", "−", m); m = re.sub(r"^-(?=[\d$])", "−", m); m = re.sub(r"(?<=[\s(])-(?=[\d$])", "−", m)
@@ -299,7 +300,7 @@ def main():
              "jel": "G01; G32; D85; G12; C63", "blocks": blocks, "footnotes": ctx.footnotes, "references": refs,
              "header": "VANGUARD SCIENTIFIC INSTRUMENTS IN MANAGEMENT, vol. 23, no. 2, 2026, ISSN 1314-0582",
              "author_info": ["Boyan Davidov — PhD candidate in Data Science, Sofia University “St. Kliment Ohridski”, Sofia, Bulgaria.",
-                             "Contact: davidovboyan@gmail.com. Code and data: https://github.com/davidovg/ai-capital-percolation (Python scripts, inputs and derived results for every table and figure).",
+                             "Contact: B.Davidov@feb.uni-sofia.bg. ORCID iD: 0009-0002-9013-272X. Code and data: https://github.com/davidovg/ai-capital-percolation (Python scripts, inputs and derived results for every table and figure).",
                              "The first draft of this paper was presented at the VSIM’26 conference in Ravda in September 2026, before any turbulence in the markets; the diagnostics of Section 7.1 are reproduced as presented. Market data: Bloomberg and Refinitiv/LSEG. All errors are the author’s own."]}
     json.dump(model, open(OUT, "w"), ensure_ascii=False, indent=1)
     kinds = [b["t"] for b in blocks]

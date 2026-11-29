@@ -117,7 +117,7 @@ ax[1, 0].set_title("(c) The price of crash protection: near zero at the peak, 4�
 wl = WL.dropna(subset=["wall_x_ocf"]).sort_values("wall_x_ocf")
 ax[1, 1].barh(wl.index, wl.wall_x_ocf, color=[PURP if n in ("CRWV", "NBIS") else (STEEL if n == "ORCL" else (EMBER if n == "NVDA" else GREY)) for n in wl.index], alpha=.9)
 for n, v in wl.wall_x_ocf.items(): ax[1, 1].text(v + 0.08, n, f"{v:.1f}×  (${wl.loc[n, 'due_2_5y_bn']:.0f}bn)", va="center", fontsize=9)
-ax[1, 1].set_xlabel("borrowings due in years 2–5 ÷ trailing operating cash flow"); ax[1, 1].set_xlim(0, wl.wall_x_ocf.max() * 1.4)
+ax[1, 1].set_xlabel("borrowings due in years 2–5 as a multiple of trailing operating cash flow"); ax[1, 1].set_xlim(0, wl.wall_x_ocf.max() * 1.4)
 ax[1, 1].set_title("(d) The wall, from the filed debt schedules")
 tidy(ax); fig.tight_layout(); fig.savefig("slides_fig/fig_lenders_wall_2x2.png", dpi=170); plt.close(fig)
 print("2x2 figures written")
