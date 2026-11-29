@@ -32,7 +32,12 @@ function mathChildren(str) {
   const out = []; let cur = "";
   const flush = () => {
     if (!cur) return;
-    for (const piece of cur.split(/([A-Za-z]{2,})/)) { if (!piece) continue; out.push(NORMAL.has(piece) ? nr(piece) : mr(piece)); }
+    // multi-letter names in upright text; "*", "|", "<", ">" and brackets as literal (normal-text) characters so that
+    // LibreOffice's formula importer does not read them as operators
+    for (const piece of cur.split(/([A-Za-z]{2,}|[*|<>\[\]]+)/)) {
+      if (!piece) continue;
+      out.push(NORMAL.has(piece) || /^[*|<>\[\]]+$/.test(piece) ? nr(piece) : mr(piece));
+    }
     cur = "";
   };
   const atom = () => {  // detach the trailing symbol that carries the script
