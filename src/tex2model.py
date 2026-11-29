@@ -225,7 +225,7 @@ def parse_figure(env, ctx, num):
 
 EQ_TEXT = {  # display equations, hand-set in Unicode (template allows text or MathType)
     "eq:circ": "circ(i) = Σ\x01j ∈ C\x02 F\x01ji\x02 / R\x01i\x02",
-    "eq:dry":  "dry(i) = [ (capex\x01i\x02 + fixed charges\x01i\x02 − OCF\x01i\x02) / (capex\x01i\x02 + fixed charges\x01i\x02) ]\x010\x02\x031\x04",
+    "eq:dry":  "dry(i) = min{ 1, max{ 0, (capex\x01i\x02 + fixed charges\x01i\x02 − OCF\x01i\x02) / (capex\x01i\x02 + fixed charges\x01i\x02) } }",
     "eq:ddd":  "Δs\x01it\x02 = α\x01i\x02 + λ\x01t\x02 + β\x011\x02 AI\x01i\x02 × Post\x01t\x02 + β\x012\x02 AI\x01i\x02 × Post\x01t\x02 × Circ\x01i\x02 + ε\x01it\x02",
 }
 
@@ -292,7 +292,7 @@ def main():
     # references: only cited keys, alphabetical
     cited = sorted({k for k in bib if re.search(r"\\cite[tp]\{[^}]*\b" + k + r"\b", body)}, key=lambda k: (bib[k]["surn"][0][0].lower(), bib[k]["year"]))
     refs = [harvard(k, bib[k]) for k in cited]
-    model = {"title": title, "author": "Boyan Davidov", "date_line": "Version of 28 November 2026",
+    model = {"title": title, "author": "Boyan Davidov", "date_line": "Version of 29 November 2026",
              "abstract": inline(abstract, ctx), "keywords": [k.strip() for k in text_clean(kw).rstrip(".").split(",")][:5],
              "jel": "G01; G32; D85; G12; C63", "blocks": blocks, "footnotes": ctx.footnotes, "references": refs,
              "header": "VANGUARD SCIENTIFIC INSTRUMENTS IN MANAGEMENT, vol. 23, no. 2, 2026, ISSN 1314-0582",
