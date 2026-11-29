@@ -97,7 +97,7 @@ def math_to_text(m):
     m = re.sub(r"(?<=\d)-(?=\d)", "−", m); m = re.sub(r"^-(?=[\d$])", "−", m); m = re.sub(r"(?<=[\s(])-(?=[\d$])", "−", m)
     return m.strip()
 
-GREEK_CHARS = set("αβγδεζηθικλμνξοπρστυφχψωΔΣΩ×≈≥≤→∈∞±·")
+GREEK_CHARS = set("αβγδεζηθικλμνξοπρστυφχψωΓΔΘΛΠΣΦΨΩ×≈≥≤→∈∞±·≠√∂")
 def math_runs(text):
     """Greek letters in Symbol (journal rule); everything else Helvetica; variables italic;
     sub/sup markers become run attributes."""
@@ -197,6 +197,8 @@ def parse_table(env, ctx, num):
     cap = re.search(r"\\caption\{", env); caption, _ = brace_arg(env, cap.end() - 1)
     tab = env[env.index("\\begin{tabular}"):env.index("\\end{tabular}")]
     tab = tab[tab.index("}", tab.index("\\begin{tabular}") + 15) + 1:]       # drop column spec
+    head = tab.split("\\midrule")[0] if "\\midrule" in tab else ""
+    n_head = len([r for r in re.split(r"\\\\", re.sub(r"\\(toprule|cmidrule(\([^)]*\))?\{[^}]*\})", "", head)) if r.strip()])
     tab = re.sub(r"\\(toprule|midrule|bottomrule)", "", tab)
     tab = re.sub(r"\\cmidrule(\([^)]*\))?\{[^}]*\}", "", tab)
     rows, notes = [], None
@@ -216,7 +218,7 @@ def parse_table(env, ctx, num):
                 if a2.strip().startswith("p"): notes = inline(p, ctx); continue
             cells.append({"runs": inline(p, ctx), "span": span, "align": align})
         if cells: rows.append(cells)
-    return {"t": "table", "num": num, "caption": inline(caption, ctx), "rows": rows, "notes": notes}
+    return {"t": "table", "num": num, "caption": inline(caption, ctx), "rows": rows, "notes": notes, "n_head": n_head}
 
 def parse_figure(env, ctx, num):
     path = re.search(r"\\includegraphics(\[[^\]]*\])?\{([^}]*)\}", env).group(2)
@@ -225,7 +227,7 @@ def parse_figure(env, ctx, num):
 
 EQ_TEXT = {  # display equations, hand-set in Unicode (template allows text or MathType)
     "eq:circ": "circ(i) = Σ\x01j ∈ C\x02 F\x01ji\x02 / R\x01i\x02",
-    "eq:dry":  "dry(i) = min{ 1, max{ 0, (capex\x01i\x02 + fixed charges\x01i\x02 − OCF\x01i\x02) / (capex\x01i\x02 + fixed charges\x01i\x02) } }",
+    "eq:dry":  "dry(i) = min{ 1, max{ 0, (B\x01i\x02 − OCF\x01i\x02) / B\x01i\x02 } }",
     "eq:ddd":  "Δs\x01it\x02 = α\x01i\x02 + λ\x01t\x02 + β\x011\x02 AI\x01i\x02 × Post\x01t\x02 + β\x012\x02 AI\x01i\x02 × Post\x01t\x02 × Circ\x01i\x02 + ε\x01it\x02",
 }
 

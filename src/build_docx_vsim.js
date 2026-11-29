@@ -1,13 +1,16 @@
 // build_docx_vsim.js — VSIM journal format (Helvetica, A4, 2 cm margins, 12 pt / 1.2 lines)
 const fs = require("fs");
 const sizeOf = (p) => { const b = fs.readFileSync(p); return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) }; };
-const {
+const { SymbolRun,
   Document, Packer, Paragraph, TextRun, Tab, TabStopType, TabStopPosition, AlignmentType, Header,
   Table, TableRow, TableCell, WidthType, BorderStyle, ImageRun, FootnoteReferenceRun, LineRuleType,
 } = require("docx");
 
 const M = JSON.parse(fs.readFileSync("paper_model.json", "utf8"));
 const HELV = "Helvetica", SYMB = "Symbol";
+const SYMCODE = { "α":"61","β":"62","γ":"67","δ":"64","ε":"65","ζ":"7A","η":"68","θ":"71","ι":"69","κ":"6B","λ":"6C","μ":"6D","ν":"6E","ξ":"78","ο":"6F","π":"70","ρ":"72","σ":"73","τ":"74","υ":"75","φ":"66","χ":"63","ψ":"79","ω":"77",
+  "Γ":"47","Δ":"44","Θ":"51","Λ":"4C","Π":"50","Σ":"53","Φ":"46","Ψ":"59","Ω":"57",
+  "×":"B4","≈":"BB","≥":"B3","≤":"A3","→":"AE","∈":"CE","∞":"A5","±":"B1","·":"D7","−":"2D","≠":"B9","√":"D6","∂":"B6" };
 const PT = (p) => p * 2;                       // half-points
 const CM = (c) => Math.round(c * 567);         // twips
 const BODY = { before: 60, after: 0, line: 288, lineRule: LineRuleType.AUTO };   // 3 pt before, 1.2 lines
@@ -19,11 +22,16 @@ function runs(list, base = {}) {
   const out = [];
   for (const r of list) {
     if (r.fn) { out.push(new FootnoteReferenceRun(r.fn)); continue; }
-    out.push(new TextRun({
-      text: r.text, font: r.font === "Symbol" ? SYMB : HELV,
-      italics: !!(r.i ^ (base.italics || false)) , bold: !!(r.b || base.bold),
-      size: base.size || PT(12), subScript: !!r.sub, superScript: !!r.sup,
-    }));
+    const props = { italics: !!(r.i ^ (base.italics || false)), bold: !!(r.b || base.bold), size: base.size || PT(12), subScript: !!r.sub, superScript: !!r.sup };
+    if (r.font === "Symbol") {   // Greek letters and operators: real Symbol-font characters (w:sym), which Word and LibreOffice both render
+      for (const ch of r.text) {
+        const code = SYMCODE[ch];
+        if (code) out.push(new SymbolRun({ char: "F0" + code, symbolfont: SYMB, ...props }));
+        else out.push(new TextRun({ text: ch, font: HELV, ...props }));
+      }
+      continue;
+    }
+    out.push(new TextRun({ text: r.text, font: HELV, ...props }));
   }
   return out;
 }
@@ -82,19 +90,19 @@ for (const b of M.blocks) {
     const widths = [first, ...Array(ncol - 1).fill(rest)];
     const border = { style: BorderStyle.SINGLE, size: 4, color: "000000" }, none = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
     const tableRows = b.rows.map((cells, ri) => {
-      const isHead = ri === 0 || (b.rows.length > 2 && ri === 1 && cells.every(c => (c.runs.map(x => x.text || "").join("").match(/^[\d.]/) === null)) && ri < 2);
+      const nHead = b.n_head || 1; const isHead = ri < nHead;
       let col = 0;
       const tcs = cells.map((c, ci) => {
         const span = c.span; const w = widths.slice(col, col + span).reduce((a, x) => a + x, 0); col += span;
-        const align = c.align === "c" || (ci > 0 && ri >= 2) ? AlignmentType.CENTER : AlignmentType.LEFT;
+        const align = c.align === "c" || (ci > 0 && ri >= nHead) ? AlignmentType.CENTER : AlignmentType.LEFT;
         return new TableCell({
-          children: [new Paragraph({ children: runs(c.runs, { size: PT(10), bold: ri === 0 || ri === 1 && isHead }), alignment: align, spacing: SINGLE })],
+          children: [new Paragraph({ children: runs(c.runs, { size: PT(10), bold: isHead }), alignment: align, spacing: SINGLE, keepNext: ri < b.rows.length - 1 })],
           width: { size: w, type: WidthType.DXA }, columnSpan: span,
-          borders: { top: ri === 0 ? border : none, bottom: ri === b.rows.length - 1 ? border : (ri === 1 ? border : none), left: none, right: none },
+          borders: { top: ri === 0 ? border : none, bottom: ri === b.rows.length - 1 ? border : (ri === nHead - 1 ? border : none), left: none, right: none },
           margins: { top: 30, bottom: 30, left: 60, right: 60 },
         });
       });
-      return new TableRow({ children: tcs, cantSplit: true });
+      return new TableRow({ children: tcs, cantSplit: true, tableHeader: isHead });
     });
     body.push(new Table({ rows: tableRows, width: { size: TEXT_W, type: WidthType.DXA }, columnWidths: widths }));
     body.push(new Paragraph({ children: [new TextRun({ text: "Source: own calculations. ", font: HELV, size: PT(10) }), ...(b.notes ? runs(b.notes, { size: PT(10) }) : [])], alignment: AlignmentType.JUSTIFIED, spacing: { before: 60, after: 120, line: 240 } }));

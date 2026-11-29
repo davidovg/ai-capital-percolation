@@ -60,15 +60,15 @@ DebtRank propagates a continuous distress vector $h\in[0,1]^{n}$ through $W$, wi
 
 \subsection{The fuel layer}
 
-For each node we define dryness as the uncovered share of the annual bill,
+For each node we define dryness as the uncovered share of the annual bill $B_i$, the sum of capital expenditure and fixed charges,
 \begin{equation}
-\mathrm{dry}(i) \;=\; \min\Big\{1,\;\max\Big\{0,\;\tfrac{\mathrm{capex}_i + \mathrm{fixed\ charges}_i - \mathrm{OCF}_i}{\mathrm{capex}_i + \mathrm{fixed\ charges}_i}\Big\}\Big\},
+\mathrm{dry}(i) \;=\; \min\{1,\;\max\{0,\;(B_i - \mathrm{OCF}_i)/B_i\}\},
 \end{equation}
 computed from audited cash-flow statements (for the private laboratories, from reported operating losses), and vulnerability as network exposure over equity, $\mathrm{vul}(i)=\sum_j X_{ij}/E_i$. The first variable measures whether a fire can start at node $i$; the second measures how much of node $i$ lies in the path of fires that start elsewhere.
 
 \section{Data}\label{sec:data}
 
-The edge list contains 35 edges. Of these, 46\% are verified against primary disclosures (company filings, rating-agency reports and dated announcements) and represent 69\% of flow by value. The remainder, principally the hyperscalers' chip-purchase run-rates and unrated SPV lending, are flagged as estimates, and every number derived from them carries that flag. The main verified inputs are the following: Oracle's FY2026 cash-flow statement (operating cash \$32.0bn against \$55.7bn of capital expenditure, free cash flow $-\$23.7$bn), its \$638bn of remaining performance obligations with a 12/34/54 per cent recognition schedule, \$129.5bn of borrowings against \$31.3bn of cash, and the July 2026 downgrade to BBB$-$; Microsoft's \$183bn of operating cash against a \$126bn investment bill; CoreWeave's second quarter (revenue \$2.6bn, adjusted EBITDA margin 59\%, net loss $-\$626$m, operating cash \$0.7bn against \$6.4bn of capital spending); OpenAI's reported second quarter (revenue \$6.7bn, operating loss \$12.3bn) and the paid tranches of its funding round; the KBRA-rated \$14bn Michigan project financing with date-certain rent and a stressed debt-service coverage ratio of 1.14$\times$; and Nvidia's \$105bn capped contingent guarantee. Book equity for the listed nodes is total equity from the latest quarterly balance sheet filed before 7 September 2026 (Nvidia \$229bn as of July 2026, Microsoft \$442bn, Alphabet \$640bn, Amazon \$552bn, Meta \$261bn, AMD \$67bn and CoreWeave \$5.0bn as of June 2026, Oracle \$43bn as of May 2026); the September draft used the FY2025 annual figures (Nvidia \$95bn, Oracle \$21bn), and Section~\ref{sec:netres} reports the difference. Nvidia's results for the quarter to 25 October 2026, released on 17 November, show shareholders' equity of \$267bn, long-term debt of \$32.4bn, non-marketable securities of \$65.5bn (up from \$22.3bn in January) and receivables of \$81.0bn (up from \$38.5bn); the baseline keeps the July figure, and the October figures are used only where stated.\footnote{NVIDIA press release of 17 November 2026 (Form 8-K, Exhibit 99.1). The Form 10-Q for the quarter had not been filed at the time of writing.}\footnote{Oracle and Microsoft Forms 10-K (2026); CoreWeave Q2 2026 results; \emph{Wall Street Journal}, 19 August 2026; Amazon Form 10-Q and SoftBank announcements; KBRA rating summary (May 2026); NVIDIA Form 10-Q, Note 10; S\&P, 9 July 2026.}
+The edge list contains 35 edges. Of these, 46\% are verified against primary disclosures (company filings, rating-agency reports and dated announcements) and represent 69\% of flow by value. The remainder, principally the hyperscalers' chip-purchase run-rates and unrated SPV lending, are flagged as estimates, and every number derived from them carries that flag. The main verified inputs are the following: Oracle's FY2026 cash-flow statement (operating cash \$32.0bn against \$55.7bn of capital expenditure, free cash flow of minus \$23.7bn), its \$638bn of remaining performance obligations with a 12/34/54 per cent recognition schedule, \$129.5bn of borrowings against \$31.3bn of cash, and the July 2026 downgrade to BBB$-$; Microsoft's \$183bn of operating cash against a \$126bn investment bill; CoreWeave's second quarter (revenue \$2.6bn, adjusted EBITDA margin 59\%, net loss of \$626m, operating cash \$0.7bn against \$6.4bn of capital spending); OpenAI's reported second quarter (revenue \$6.7bn, operating loss \$12.3bn) and the paid tranches of its funding round; the KBRA-rated \$14bn Michigan project financing with date-certain rent and a stressed debt-service coverage ratio of 1.14$\times$; and Nvidia's \$105bn capped contingent guarantee.\footnote{Oracle and Microsoft Forms 10-K (2026); CoreWeave Q2 2026 results; \emph{Wall Street Journal}, 19 August 2026; Amazon Form 10-Q and SoftBank announcements; KBRA rating summary (May 2026); NVIDIA Form 10-Q, Note 10; S\&P, 9 July 2026.} Book equity for the listed nodes is total equity from the latest quarterly balance sheet filed before 7 September 2026 (Nvidia \$229bn as of July 2026, Microsoft \$442bn, Alphabet \$640bn, Amazon \$552bn, Meta \$261bn, AMD \$67bn and CoreWeave \$5.0bn as of June 2026, Oracle \$43bn as of May 2026); the September draft used the FY2025 annual figures (Nvidia \$95bn, Oracle \$21bn), and Section~\ref{sec:netres} reports the difference. Nvidia's results for the quarter to 25 October 2026, released on 17 November, show shareholders' equity of \$267bn, long-term debt of \$32.4bn, non-marketable securities of \$65.5bn (up from \$22.3bn in January) and receivables of \$81.0bn (up from \$38.5bn); the baseline keeps the July figure, and the October figures are used only where stated.\footnote{NVIDIA press release of 17 November 2026 (Form 8-K, Exhibit 99.1). The Form 10-Q for the quarter had not been filed at the time of writing.}
 
 The market panel combines Bloomberg five-year CDS (from January 2024 for IBM, Cisco, Intuit and AMD; from September to November 2025 for CoreWeave, Nvidia, Alphabet and Meta) and issuer benchmark-curve Z-spreads (from May 2026 for Oracle and Microsoft, against five non-AI investment-grade controls). A second pull from Bloomberg on 13 November 2026 extends the daily panel through the October--November drawdown. It contains closing prices, market capitalisation and liquidity measures for 49 names; generic CDS at one, three, five and ten years for fifteen reference entities; the three-, six- and twelve-month implied-volatility surface (at-the-money, 90\% put and 110\% call) for the twelve listed nodes; secondary prices for twelve syndicated term loans, among them the seven drawn facilities that finance CoreWeave's GPU fleet, Oracle's 2027 term loan and Amazon's 2029 capex facility; the filed quarterly debt schedules (borrowings by maturity bucket, leases, purchase obligations and remaining performance obligations) for the twelve nodes; BDC prices and book values; and the macro series used in Section~\ref{sec:fireweather}. Oracle's quoted CDS contract, which sell-side commentary describes as the market's liquid proxy for AI-capex risk,\footnote{Barclays credit research, cited in CNBC, 24 July 2026.} did not resolve under the standard ticker convention in this pull, and the Bloomberg DRSK model-implied spread is used in its place where a continuous series is needed. The bond-chain request that would have extended the issuer-curve panel beyond August also failed, so the curve results in Section~\ref{sec:empirical} are those of the August panel. Both gaps are a matter of ticker conventions and data entitlements rather than of design.
 
@@ -101,7 +101,7 @@ Nvidia     & \textbf{0.25} & 0.64 & 0.00 & 0.00 & \textbf{0.77} \\
 
 \subsection{Centrality and systemic impact}
 
-The first result, which is contained in Table~\ref{tab:nodes}, is that the hub of the flow graph and the systemic node of the contagion graph are different companies. Nvidia has the highest eigenvector centrality in the network (0.25), because almost every chip dollar converges on it, but its DebtRank is approximately zero. The reason is that Nvidia \emph{receives} commitments and makes few, so that no counterparty's revenue depends on Nvidia paying. OpenAI is the opposite case. Its centrality is modest, but its systemic impact is the highest in the table by a factor of six, because it makes roughly \$150bn per year of commitments against $-\$49$bn of annual operating cash. It is worth noting that the market has independently elevated the CDS of Oracle, the credit of OpenAI's largest counterparty, to its proxy for AI risk, which we read as external corroboration of the same ranking.
+The first result, which is contained in Table~\ref{tab:nodes}, is that the hub of the flow graph and the systemic node of the contagion graph are different companies. Nvidia has the highest eigenvector centrality in the network (0.25), because almost every chip dollar converges on it, but its DebtRank is approximately zero. The reason is that Nvidia \emph{receives} commitments and makes few, so that no counterparty's revenue depends on Nvidia paying. OpenAI is the opposite case. Its centrality is modest, but its systemic impact is the highest in the table by a factor of six, because it makes roughly \$150bn per year of commitments against minus \$49bn of annual operating cash. It is worth noting that the market has independently elevated the CDS of Oracle, the credit of OpenAI's largest counterparty, to its proxy for AI risk, which we read as external corroboration of the same ranking.
 
 \subsection{The fuel layer}
 
@@ -150,7 +150,7 @@ All nodes at FY2025 equity (September draft) & 0.34 & 2.5\% & 29\% & 3.00 & \$85
 FY2025 equity and draw 100\% & 0.34 & 2.5\% & 29\% & 3.00 & \$171.0bn & 1.00 \\
 Recovery 20\%, draw 100\%, Nvidia \$150bn & 0.68 & 2.5\% & 2.7\% & 4.75 & \$171.0bn & 1.00 \\
 \bottomrule
-\multicolumn{7}{p{0.95\textwidth}}{\footnotesize \emph{Notes:} baseline assumptions are a 40\% recovery on secured debt, a 30\% draw on the guarantee and total equity from the latest quarterly balance sheets filed before 7 September 2026 (Nvidia \$229bn, Oracle \$43bn). $s^{*}$ is the smallest demand shock at which any node fails under annual amortisation ($m=1$); ``failed'' is the share of network value in failed nodes at $s=0.5$ for the refinancing columns; ``hub reached at $m$'' is the smallest crystallisation multiplier at which Nvidia fails and failed value reaches 29\%; ``hub loss'' is Nvidia's cumulative loss after an OpenAI default with one year of obligations outstanding, to be compared with its book equity; the last column gives the smallest multiplier at which Nvidia fails in that scenario, where failed value is 32\%.}
+\multicolumn{7}{p{0.95\textwidth}}{\footnotesize \emph{Notes:} baseline assumptions are a 40\% recovery on secured debt, a 30\% draw on the guarantee and total equity from the latest quarterly balance sheets filed before 7 September 2026 (Nvidia \$229bn, Oracle \$43bn). $s^{*}$ is the smallest demand shock at which any node fails under annual amortisation ($m=1$); ``failed ($s=1$)'' and ``failed ($m=3$)'' give the share of network value in failed nodes, the latter for a demand shock of $s=0.5$; ``hub reached at $m$'' is the smallest crystallisation multiplier at which Nvidia fails and failed value reaches 29\%; ``hub loss'' is Nvidia's cumulative loss after an OpenAI default with one year of obligations outstanding, to be compared with its book equity; the last column gives the smallest multiplier at which Nvidia fails in that scenario, where failed value is 32\%.}
 \end{tabular}}
 \end{table}
 
@@ -231,21 +231,19 @@ The drawdown came through the funding channel. In the week of 7--15 October the 
 
 \begin{table}[t]
 \centering
-\caption{Before and after: credit, distance to default and equity, 7 September to 13 November 2026.}
+\caption{Before and after: five-year CDS (bp) and Merton distance to default on 7 September (Sep) and 13 November (Nov) 2026, equity return since 7 September, and peak-to-trough equity loss.}
 \label{tab:beforeafter}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrr}
 \toprule
- & \multicolumn{2}{c}{5y CDS (bp)} & \multicolumn{2}{c}{Merton DD} & Equity & Peak-to- \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
- & 7 Sep & 13 Nov & 7 Sep & 13 Nov & since 7 Sep & trough \\
+ & CDS Sep & CDS Nov & DD Sep & DD Nov & Equity & Peak to trough \\
 \midrule
 CoreWeave   & 425 & 539 & $-0.0$ & $-0.1$ & $-43\%$ & $-65\%$ \\
 Nebius      & --- & --- & $-0.0$ & $-0.2$ & $-49\%$ & $-60\%$ \\
 SoftBank    & 459 & 595 & --- & --- & $-43\%$ & $-61\%$ \\
-Oracle$^{\dagger}$ & 173 & 181 & 0.9 & 1.0 & $-22\%$ & $-54\%$ \\
+Oracle* & 173 & 181 & 0.9 & 1.0 & $-22\%$ & $-54\%$ \\
 Nvidia      & 25  & 32  & 6.4 & 5.9 & $-31\%$ & $-33\%$ \\
 AMD         & 91  & 137 & 3.0 & 2.5 & $+9\%$  & $-38\%$ \\
 Amazon      & 63  & 91  & 4.1 & 4.0 & $+2\%$  & $-15\%$ \\
@@ -253,9 +251,11 @@ Meta        & 48  & 59  & 3.7 & 3.5 & $+2\%$  & $-22\%$ \\
 Alphabet    & 35  & 42  & 6.1 & 5.1 & $-13\%$ & $-26\%$ \\
 Microsoft   & 43  & 48  & 5.5 & 5.4 & $+5\%$  & $-6\%$  \\
 \midrule
-IBM / Cisco / Intuit (controls) & 62 / 28 / 91 & 69 / 28 / 104 & --- & --- & $+5\% / -12\% / +3\%$ & --- \\
+IBM (control) & 62 & 69 & --- & --- & $+5\%$ & --- \\
+Cisco (control) & 28 & 28 & --- & --- & $-12\%$ & --- \\
+Intuit (control) & 91 & 104 & --- & --- & $+3\%$ & --- \\
 \bottomrule
-\multicolumn{7}{p{0.95\textwidth}}{\footnotesize \emph{Notes:} Bloomberg generic five-year contracts; $^{\dagger}$Oracle's quoted contract did not resolve at the time of the pull and the Bloomberg DRSK model-implied spread is shown instead (press-reported quoted levels: 193bp on 7 September, a record 288bp on 15 October). Merton DD from daily market capitalisation and the KMV barrier (short-term debt plus half of long-term debt) from the filed quarterly balance sheets. Peak-to-trough measured from each name's 2026 high. Equal-weighted group returns since 7 September: neoclouds $-43\%$, servers and networking $-25\%$, semiconductors $-19\%$, lenders $-19\%$, hyperscalers $-5\%$, controls $-3\%$.}
+\multicolumn{7}{p{0.95\textwidth}}{\footnotesize \emph{Notes:} Bloomberg generic five-year contracts; *Oracle's quoted contract did not resolve at the time of the pull and the Bloomberg DRSK model-implied spread is shown instead (press-reported quoted levels: 193bp on 7 September, a record 288bp on 15 October). Merton DD from daily market capitalisation and the KMV barrier (short-term debt plus half of long-term debt) from the filed quarterly balance sheets. Peak-to-trough measured from each name's 2026 high. Equal-weighted group returns since 7 September: neoclouds $-43\%$, servers and networking $-25\%$, semiconductors $-19\%$, lenders $-19\%$, hyperscalers $-5\%$, controls $-3\%$.}
 \end{tabular}}
 \end{table}
 
